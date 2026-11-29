@@ -8,10 +8,11 @@ Appunti privati del mio percorso in cybersecurity (da dicembre 2026).
 - TryHackMe: cartella `tryhackme/`
 
 ## Stato
-- Bandit: livelli completati 0-1
-- Python: non iniziato
+- Bandit: livelli completati 0-3
+- Python: primo script (analizzatore di log)
 - TryHackMe: non iniziato
 
 ## Regole
 - Niente password, flag o soluzioni copiate
 - Ogni nota: cosa ho fatto, cosa ho imparato, dove mi sono bloccato
+
