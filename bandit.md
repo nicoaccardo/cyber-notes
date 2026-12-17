@@ -117,3 +117,17 @@
   - `echo "ciao" | tr a-z A-Z` → `CIAO`
   - `tr -d '0-9' < file` cancella tutte le cifre
   - `tr -s ' ' < file` riduce gli spazi multipli a uno
+
+## Livello 12 → 13
+- Obiettivo: la password è in `data.txt`, un hexdump di un file compresso più volte. Va decompresso strato dopo strato fino a trovare il testo.
+- Comandi usati:
+  - `mktemp -d`
+  - `cp data.txt /tmp/<cartella>`
+  - `xxd -r data.txt > data2`
+  - `file <file>`
+  - `mv <file> <file>.gz`
+  - `gzip -d <file>.gz`
+  - `bzip2 -d <file>`
+  - `tar -x -f <file>`
+- Cosa ho imparato: lavorare in una cartella temporanea con `mktemp -d` perché la home non è scrivibile. `xxd -r` si usa una sola volta, per passare da hexdump a binario. Il ciclo è sempre lo stesso: `file` per capire il formato, strumento giusto, `file` di nuovo sul risultato. `gzip -d` vuole l'estensione `.gz`, mentre `bzip2 -d` e `tar -x` no. Senza `-d`, `gzip` comprime invece di decomprimere. I file binari non vanno stampati con `cat`/`head`.
+- Alternativa: `zcat file` (gzip) e `bzcat file` (bzip2) decomprimono senza bisogno di rinominare, perché leggono i dati e ignorano l'estensione. L'output va rediretto con `>`.

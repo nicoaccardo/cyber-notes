@@ -1,7 +1,7 @@
 with open("auth.log") as f:
 	conteggio = {}
 	for riga in f:
-		if "Failed password" in riga :
+		if "Failed password" in riga:
 			parole = riga.split()
 			i = parole.index("from")
 			indirizzo_ip = parole[i+1]
